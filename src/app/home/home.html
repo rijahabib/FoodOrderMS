@@ -1,0 +1,275 @@
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+
+    <a class="navbar-brand logo" href="#home">
+      F<span>O</span>MS<span class="logo-dot">.</span>
+    </a>
+
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+
+      <ul class="navbar-nav mx-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="#home">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#menu">Menu</a>
+        </li>
+      </ul>
+
+      <div class="navbar-actions d-flex align-items-center gap-3">
+
+        <button class="cart-btn" (click)="cartService.openCart()">
+          <i class="fa-solid fa-cart-shopping"></i>
+
+          <span class="cart-count">
+            {{ cartService.getTotalItems() }}
+          </span>
+        </button>
+
+        <a href="#login" class="btn login-btn">Login</a>
+
+        <a href="tel:+9234567912" class="btn call-btn">
+          <i class="fa-solid fa-phone me-2"></i>
+          +92 34567912
+        </a>
+
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- KEEP YOUR EXISTING HERO SECTION HERE -->
+
+
+<!-- CART OVERLAY -->
+<div
+  class="cart-overlay"
+  [class.active]="(cartService.cartSidebar$ | async) === true"
+  (click)="cartService.closeCart()">
+</div>
+
+
+<!-- CART SIDEBAR -->
+<aside
+  class="cart-sidebar"
+  [class.active]="(cartService.cartSidebar$ | async) === true"
+  (click)="$event.stopPropagation()">
+
+  <!-- HEADER -->
+  <div class="cart-header">
+
+    <div class="cart-header-left">
+
+      <div class="cart-icon-box">
+        <i class="fa-solid fa-bag-shopping"></i>
+      </div>
+
+      <div>
+        <h3>Your Cart</h3>
+        <p>{{ cartService.getTotalItems() }} items in your bag</p>
+      </div>
+
+    </div>
+
+    <button class="cart-close-btn"
+      (click)="cartService.closeCart()">
+
+      <i class="fa-solid fa-xmark"></i>
+
+    </button>
+
+  </div>
+
+
+  <!-- BODY -->
+  <div class="cart-body">
+
+    <!-- EMPTY CART -->
+    <div
+      class="empty-cart"
+      *ngIf="cartService.cartItems.length === 0">
+
+      <div class="empty-cart-icon">
+        <i class="fa-solid fa-cart-shopping"></i>
+      </div>
+
+      <h3>Your Cart is Empty!</h3>
+
+      <p>
+        You haven't added any delicious food yet.
+        Explore our menu and choose your favorites!
+      </p>
+
+      <button class="empty-cart-btn"
+        (click)="cartService.closeCart()">
+
+        Explore Menu
+
+      </button>
+
+    </div>
+
+
+    <!-- CART PRODUCTS -->
+    <ng-container *ngIf="cartService.cartItems.length > 0">
+
+      <div class="cart-items-heading">
+
+        <h4>Order Items</h4>
+
+        <button class="clear-cart-btn"
+          (click)="cartService.clearCart()">
+
+          Clear All
+
+        </button>
+
+      </div>
+
+
+      <div class="cart-item"
+        *ngFor="let item of cartService.cartItems">
+
+        <div class="cart-item-image">
+
+          <img [src]="item.image" [alt]="item.title">
+
+        </div>
+
+
+        <div class="cart-item-details">
+
+          <div class="cart-item-top">
+
+            <h5>{{ item.title }}</h5>
+
+            <button class="remove-item-btn"
+              (click)="cartService.removeItem(item.id)">
+
+              <i class="fa-solid fa-trash-can"></i>
+
+            </button>
+
+          </div>
+
+
+          <p class="cart-item-description">
+            {{ item.description }}
+          </p>
+
+
+          <div class="cart-item-bottom">
+
+            <div class="cart-item-price">
+              Rs. {{ item.price * item.quantity }}
+            </div>
+
+            <div class="quantity-control">
+
+              <button
+                (click)="cartService.decreaseQuantity(item.id)">
+
+                <i class="fa-solid fa-minus"></i>
+
+              </button>
+
+              <span>{{ item.quantity }}</span>
+
+              <button
+                (click)="cartService.increaseQuantity(item.id)">
+
+                <i class="fa-solid fa-plus"></i>
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </ng-container>
+
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="cart-footer"
+    *ngIf="cartService.cartItems.length > 0">
+
+    <div class="delivery-info">
+
+      <i class="fa-solid fa-truck-fast"></i>
+
+      Fresh food, prepared just for you!
+
+    </div>
+
+
+    <div class="price-details">
+
+      <div class="price-row">
+
+        <span>Subtotal</span>
+
+        <span>
+          Rs. {{ cartService.getTotalPrice() }}
+        </span>
+
+      </div>
+
+      <div class="price-row">
+
+        <span>Delivery Charges</span>
+
+        <span>Calculated at checkout</span>
+
+      </div>
+
+      <div class="price-divider"></div>
+
+      <div class="total-row">
+
+        <h4>Total Amount</h4>
+
+        <h3>Rs. {{ cartService.getTotalPrice() }}</h3>
+
+      </div>
+
+    </div>
+
+
+    <!-- CHECKOUT BUTTON -->
+    <a
+      routerLink="/checkout"
+      class="checkout-btn"
+      (click)="cartService.closeCart()">
+
+      Proceed to Checkout
+      <i class="fa-solid fa-arrow-right"></i>
+
+    </a>
+
+
+    <p class="secure-checkout">
+      <i class="fa-solid fa-shield-halved"></i>
+      Your order is just a step away!
+    </p>
+
+  </div>
+
+</aside>
+
+
+<!-- MENU -->
+<app-menu></app-menu>

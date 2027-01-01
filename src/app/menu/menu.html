@@ -1,0 +1,168 @@
+<!-- Category Navigation -->
+<section class="category-navigation" id="menu">
+
+  <div class="container">
+
+    <div class="section-heading text-center">
+      <span>OUR SPECIALITIES</span>
+      <h2>Explore Categories</h2>
+      <p>Choose your favorite food category</p>
+    </div>
+
+    <div class="category-tabs">
+
+      <button *ngFor="let category of categories; let i = index" class="category-tab"
+        [class.active]="activeCategory === category.name" (click)="scrollToCategory(category.name, i)">
+
+        <i [class]="category.icon"></i>
+        <span>{{ category.name }}</span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- FOOD MENU -->
+<main class="menu-container">
+
+  <!-- SEARCH BAR -->
+  <form class="p-3" (submit)="$event.preventDefault()">
+
+    <div class="search-box position-relative">
+
+      <input type="text" class="form-control p-3" placeholder="Search burgers, pizza, sandwiches..."
+        [(ngModel)]="searchText" name="foodSearch" autocomplete="off">
+
+      <!-- CLEAR SEARCH BUTTON -->
+      <button *ngIf="searchText" type="button" class="search-clear-btn" (click)="searchText = ''">
+
+        <i class="bi bi-x-lg"></i>
+
+      </button>
+
+    </div>
+
+  </form>
+
+
+  <!-- FOOD CATEGORY SECTION -->
+  <section class="food-category-section" #categorySection *ngFor="let category of categories; let i = index">
+
+    <div class="container">
+
+      <!-- CATEGORY HEADING -->
+      <div class="category-heading" *ngIf="getFilteredItems(category).length > 0">
+
+        <div>
+
+          <span class="category-subtitle">
+            TASTE THE DIFFERENCE
+          </span>
+
+          <h2>{{ category.name }}</h2>
+
+          <p>Freshly prepared and full of flavor.</p>
+
+        </div>
+
+        <div class="category-icon">
+          <i [class]="category.icon"></i>
+        </div>
+
+      </div>
+
+
+      <!-- FOOD CARDS -->
+      <div class="row g-4">
+
+        <div class="col-xl-3 col-lg-3 col-md-6 col-sm-6" *ngFor="let item of getFilteredItems(category)">
+
+          <div class="food-card">
+
+            <!-- FOOD IMAGE -->
+            <div class="food-image">
+
+              <img [src]="item.image" [alt]="item.title" loading="lazy">
+
+              <span class="food-badge">
+                SPECIAL
+              </span>
+
+            </div>
+
+
+            <!-- FOOD DETAILS -->
+            <div class="food-details">
+
+              <h4>{{ item.title }}</h4>
+
+              <p>{{ item.description }}</p>
+
+
+              <!-- PRICE AND CART -->
+              <div class="food-footer">
+
+                <div class="food-price">
+
+                  <small>PRICE</small>
+
+                  <h5>Rs. {{ item.price }}</h5>
+
+                </div>
+
+
+                <button class="btn btn-danger" (click)="addToCart(item)">
+                  <i class="fa-solid fa-cart-shopping me-2"></i>
+                  Add to Cart
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- NO RESULTS -->
+  <div class="no-results text-center py-5" *ngIf="searchText.trim() && !hasSearchResults()">
+
+    <i class="bi bi-search"></i>
+
+    <h3>No Products Found!</h3>
+
+    <p>Try searching with another food name.</p>
+
+  </div>
+
+</main>
+
+
+
+<!-- Footer -->
+<footer class="main-footer">
+
+  <div class="container text-center">
+
+    <h3>FOOD<span>HUB</span></h3>
+
+    <p>Good Food. Good Mood. Always Fresh.</p>
+
+    <div class="footer-line"></div>
+
+    <small>© 2026 FoodHub. All Rights Reserved.</small>
+
+  </div>
+
+</footer>
